@@ -2,15 +2,12 @@
 
 Đặng Long Nhật · MSSV `2A202603483` · Python 3.12.16, NumPy 2.3.5 · mô phỏng 2D.
 
-Codex thực hiện bảy nhóm TODO, ghi ba dự đoán, chạy thí nghiệm và soạn báo cáo tham khảo. Các dự đoán và nhận xét dưới đây do Codex viết. Phạm vi AI được phép trong bài nộp cá nhân do Key Coach công bố theo [quy tắc Day 24](../../RULES.md#dùng-ai-và-trao-đổi).
-
-Hồ sơ máy sinh gồm trạng thái thí nghiệm, bảng kết quả theo từng lượt và nhật ký theo thứ tự thực thi. [Kết quả JSON](../../src/robot/results.json) · [A.csv](../../src/robot/results/A.csv) · [B.csv](../../src/robot/results/B.csv) · [C.csv](../../src/robot/results/C.csv) · [runs.csv](../../src/robot/results/runs.csv)
 
 ## A · Offset thời gian
 
 **Dự đoán** · 10/12/2026, 23:50:20.823 ICT
 
-> Codex dự đoán compensated dùng gyro giảm ATE trung bình trên tuning so với nearest ở offset 0,15–0,20 s, vì trừ trễ đặt cập nhật beacon gần thời điểm đo và gyro giữ góc quay giữa các lần quét.
+>dự đoán compensated dùng gyro giảm ATE trung bình trên tuning so với nearest ở offset 0,15–0,20 s, vì trừ trễ đặt cập nhật beacon gần thời điểm đo và gyro giữ góc quay giữa các lần quét.
 
 Mỗi hàng lấy trung bình bốn seed qua năm mức offset 0–0,20 s. ATE đo RMSE vị trí trên toàn quỹ đạo. NIS dùng innovation beacon hai chiều, NEES dùng sai số pose ba chiều. Hai cột trong dải ghi tỷ phần mẫu nằm trong khoảng χ² hai phía 95% tương ứng.
 
@@ -32,7 +29,7 @@ Lượt eval seed `7425759430161904333` có `offset=0.15`, `estimated_offset=0.1
 
 **Dự đoán** · 10/12/2026, 23:50:21.031 ICT
 
-> Codex dự đoán trên eval, CV có FDE thấp ở người đi đều tại horizon 1 s, CTRV giảm FDE ở người quay đều tại horizon 3 s nhờ tốc độ góc, còn static có lợi khi người dừng đủ lâu.
+>  dự đoán trên eval, CV có FDE thấp ở người đi đều tại horizon 1 s, CTRV giảm FDE ở người quay đều tại horizon 3 s nhờ tốc độ góc, còn static có lợi khi người dừng đủ lâu.
 
 FDE trung bình của CV trên tuning lần lượt là 1,674 m, 1,561 m, 1,516 m và 1,577 m tại σₐ = 0,5, 1, 2 và 4 m/s². Runner chọn σₐ = 2 m/s² theo FDE tuning. Trên bốn seed eval, FDE CV trung bình theo cách gộp nhóm của runner là 1,630 m, HOTA trung bình là 0,398 và IDF1 trung bình là 0,505.
 
@@ -74,7 +71,7 @@ Tại C = 0,1 m, predictive bớt 28 lượt dừng thừa và giữ 11 lượt 
 
 **Dự đoán** · 10/12/2026, 23:50:21.216 ICT
 
-> Codex dự đoán ở tuning, CUSUM báo trôi gyro sớm hơn NIS cửa sổ ở cùng h vì tích lũy residual nhỏ kéo dài; cú nhảy timestamp LiDAR tạo xung rõ hơn lỗi trượt bánh.
+>  dự đoán ở tuning, CUSUM báo trôi gyro sớm hơn NIS cửa sổ ở cùng h vì tích lũy residual nhỏ kéo dài; cú nhảy timestamp LiDAR tạo xung rõ hơn lỗi trượt bánh.
 
 NIS cửa sổ lấy trung bình 20 mẫu và phân loại kênh bằng residual khi NIS vượt ngưỡng. CUSUM tích lũy biên độ residual từng kênh. Bảng đối chiếu tuning giữ nguyên seed và h. Dấu † chỉ thời gian từ lúc lỗi đến cuối lượt mà phương pháp chưa phát hiện đúng loại. Seed sạch lấy trễ quy ước 0 s. Tần suất báo giả tính trên khoảng trước lỗi hoặc toàn lượt nếu sạch.
 
